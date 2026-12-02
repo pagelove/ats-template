@@ -11,7 +11,7 @@
   :root {
     --ink: #111111;
     --ink-soft: #3d3d3d;
-    --ink-faint: #8a8a8a;
+    --ink-faint: #686868;
     --rule: #e5e3de;
     --paper: #faf8f4;
     --paper-alt: #f3f0e9;
@@ -174,7 +174,7 @@
     transition: color 0.12s, border-color 0.12s;
   }
   footer a:hover { color: var(--ink); border-bottom-color: var(--ink); }
-  footer .sep { margin: 0 10px; opacity: 0.5; }
+  footer .sep { margin: 0 10px; }
 
   .how-we-hire {
     margin-top: 96px;
@@ -209,65 +209,22 @@
     max-width: 620px;
   }
   .how-we-hire p strong { color: var(--ink); font-weight: 500; }
-  .how-we-hire ol {
-    list-style: none;
-    counter-reset: hire-step;
-    padding: 0;
-    margin: 16px 0 24px 0;
+  .how-we-hire ol, .how-we-hire ul {
+    padding-left: 2.2rem;
+    margin: 16px 0 24px;
     max-width: 620px;
   }
-  .how-we-hire ol li {
-    counter-increment: hire-step;
-    position: relative;
-    padding-left: 44px;
+  .how-we-hire ol { list-style: decimal; }
+  .how-we-hire ul { list-style: disc; }
+  .how-we-hire li {
+    padding-left: 0.7rem;
     margin-bottom: 20px;
     font-family: 'Montserrat', system-ui, sans-serif;
     font-size: 17px;
     line-height: 1.6;
     color: var(--ink-soft);
   }
-  .how-we-hire ol li::before {
-    content: counter(hire-step);
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 28px;
-    height: 28px;
-    background: var(--paper-alt);
-    border-radius: 999px;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12px;
-    color: var(--ink-soft);
-    font-weight: 500;
-  }
-  .how-we-hire ul {
-    list-style: none;
-    padding: 0;
-    margin: 12px 0 24px 0;
-    max-width: 620px;
-  }
-  .how-we-hire ul li {
-    position: relative;
-    padding-left: 22px;
-    margin-bottom: 12px;
-    font-family: 'Montserrat', system-ui, sans-serif;
-    font-size: 17px;
-    line-height: 1.6;
-    color: var(--ink-soft);
-  }
-  .how-we-hire ul li::before {
-    content: "";
-    position: absolute;
-    left: 4px;
-    top: 12px;
-    width: 6px;
-    height: 6px;
-    background: var(--accent);
-    border-radius: 50%;
-  }
+  .how-we-hire li::marker { color: var(--ink-soft); font-weight: 600; }
   .how-we-hire .kicker {
     font-family: 'Montserrat', system-ui, sans-serif;
     font-style: italic;
@@ -305,9 +262,6 @@
     position: sticky;
     top: 0;
     z-index: 10;
-    backdrop-filter: saturate(1.4) blur(6px);
-    -webkit-backdrop-filter: saturate(1.4) blur(6px);
-    background: rgba(250,248,244,0.85);
   }
   .tpl-banner__label { display: inline-flex; align-items: center; gap: 8px; }
   .tpl-banner__dot {
